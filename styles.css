@@ -1,20 +1,25 @@
 :root {
-  --bg: #f8fafc;
+  --bg: #f4f6fa;
   --surface: #ffffff;
-  --surface-2: #f1f5f9;
+  --surface-2: #eef2f7;
   --text: #0f172a;
   --muted: #475569;
-  --line: #e2e8f0;
+  --line: #dbe2ea;
+
+  /* Tech-палитра: синий / индиго вместо зелёного */
   --accent: #2563eb;
-  --accent-2: #1d4ed8;
-  --accent-soft: #eff6ff;
+  --accent-2: #4f46e5;
+  --accent-soft: #e8efff;
+
   --wa: #16a34a;
   --tg: #229ed9;
   --vk: #0077ff;
+
   --email-bg: #f1f5f9;
   --email-border: #cbd5e1;
   --email-text: #1e293b;
-  --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
   --radius: 18px;
   --container: 1120px;
 }
@@ -71,7 +76,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(248, 250, 252, 0.92);
+  background: rgba(244, 246, 250, 0.92);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
   transition: box-shadow 0.2s ease, background 0.2s ease;
@@ -131,10 +136,6 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
-}
-
-.nav-tg {
-  display: none;
 }
 
 .burger {
@@ -204,7 +205,7 @@ button {
 .btn-primary {
   background: var(--accent);
   color: #fff;
-  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.18);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
 }
 
 .btn-primary:hover {
@@ -624,8 +625,8 @@ h2 {
   gap: 8px;
   background: repeating-linear-gradient(
     135deg,
-    #f1f5f9 0 12px,
-    #e2e8f0 12px 24px
+    #eef2f7 0 12px,
+    #dbe2ea 12px 24px
   );
   color: var(--muted);
   font-size: 0.9rem;
@@ -947,15 +948,6 @@ html.js .reveal.is-visible {
     border-bottom: 1px solid var(--line);
   }
 
-  .nav-tg {
-    display: inline-flex;
-    margin-top: 12px;
-  }
-
-  .header-tg {
-    display: none;
-  }
-
   .burger {
     display: block;
   }
@@ -983,6 +975,22 @@ html.js .reveal.is-visible {
 
   .header-inner {
     min-height: 66px;
+    gap: 8px;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .header-tg {
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 0.86rem;
+  }
+
+  .header-tg .btn-icon {
+    width: 18px;
+    height: 18px;
   }
 
   .price-table thead {

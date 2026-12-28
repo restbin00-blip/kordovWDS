@@ -189,32 +189,48 @@
     });
   }
 
-  // Video preview slot
-  document.querySelectorAll("[data-case-video]").forEach(function (video) {
-    const card = video.closest(".case-card");
-    if (!card) return;
+  // Hover-переключение скринов + видео-слот для кейса Plastmaster
+  document.querySelectorAll("[data-case-media]").forEach(function (media) {
+    const card = media.closest(".case-card");
+    const poster = media.querySelector(".case-poster");
+    const video = media.querySelector("[data-case-video]");
 
-    function showVideo() {
-      card.classList.add("has-video");
+    const originalSrc = poster ? poster.getAttribute("src") : "";
+    const hoverSrc = poster ? poster.getAttribute("data-hover-src") : "";
+
+    if (hoverSrc) {
+      const preload = new Image();
+      preload.src = hoverSrc;
     }
 
-    function hideVideo() {
-      card.classList.remove("has-video");
+    if (video) {
+      video.addEventListener("loadeddata", function () {
+        if (card) card.classList.add("has-video");
+      });
+      video.addEventListener("canplay", function () {
+        if (card) card.classList.add("has-video");
+      });
+      video.addEventListener("error", function () {
+        if (card) card.classList.remove("has-video");
+      });
     }
 
-    video.addEventListener("loadeddata", showVideo);
-    video.addEventListener("canplay", showVideo);
-    video.addEventListener("error", hideVideo);
-
-    card.addEventListener("mouseenter", function () {
-      if (card.classList.contains("has-video")) {
+    media.addEventListener("mouseenter", function () {
+      if (card && card.classList.contains("has-video") && video) {
         video.play().catch(function () {});
+      } else if (poster && hoverSrc) {
+        poster.setAttribute("src", hoverSrc);
       }
     });
 
-    card.addEventListener("mouseleave", function () {
-      video.pause();
-      video.currentTime = 0;
+    media.addEventListener("mouseleave", function () {
+      if (video) {
+        video.pause();
+        video.currentTime = 0;
+      }
+      if (poster && originalSrc) {
+        poster.setAttribute("src", originalSrc);
+      }
     });
   });
 

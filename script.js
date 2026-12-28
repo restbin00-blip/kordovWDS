@@ -70,7 +70,7 @@
     });
   });
 
-  // Sticky header scroll state
+  // Sticky header
   const header = document.querySelector(".site-header");
 
   function updateHeader() {
@@ -146,15 +146,31 @@
     if (e.key === "Escape") closeModal();
   });
 
-  // Reveal on scroll
+  // Spotlight за курсором
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+  if (canHover && !reduceMotion) {
+    document
+      .querySelectorAll(".card, .case-card, .calc-mock, .step, .contact-panel, .table-wrap")
+      .forEach(function (el) {
+        el.classList.add("spotlight");
+
+        el.addEventListener("pointermove", function (e) {
+          const rect = el.getBoundingClientRect();
+          el.style.setProperty("--mx", e.clientX - rect.left + "px");
+          el.style.setProperty("--my", e.clientY - rect.top + "px");
+        });
+      });
+  }
+
+  // Reveal on scroll
   document.querySelectorAll("[data-stagger]").forEach(function (group) {
     Array.from(group.children).forEach(function (child, index) {
       child.classList.add("reveal");
       child.style.setProperty(
         "--reveal-delay",
-        Math.min(index * 50, 250) + "ms"
+        Math.min(index * 60, 300) + "ms"
       );
     });
   });
@@ -189,49 +205,39 @@
     });
   }
 
-  // Hover-переключение скринов + видео-слот для кейса Plastmaster
+  // Переключение двух JPG-скринов Plastmaster: hover на десктопе, тап на телефоне
   document.querySelectorAll("[data-case-media]").forEach(function (media) {
-    const card = media.closest(".case-card");
-    const poster = media.querySelector(".case-poster");
-    const video = media.querySelector("[data-case-video]");
+    const img = media.querySelector(".case-poster");
+    if (!img) return;
 
-    const originalSrc = poster ? poster.getAttribute("src") : "";
-    const hoverSrc = poster ? poster.getAttribute("data-hover-src") : "";
+    const originalSrc = img.getAttribute("src");
+    const hoverSrc = img.getAttribute("data-hover-src");
 
-    if (hoverSrc) {
-      const preload = new Image();
-      preload.src = hoverSrc;
+    if (!originalSrc || !hoverSrc) return;
+
+    const preload = new Image();
+    preload.src = hoverSrc;
+
+    let showingAlt = false;
+
+    function setAlt(enable) {
+      showingAlt = enable;
+      img.setAttribute("src", enable ? hoverSrc : originalSrc);
     }
 
-    if (video) {
-      video.addEventListener("loadeddata", function () {
-        if (card) card.classList.add("has-video");
+    if (canHover) {
+      media.addEventListener("mouseenter", function () {
+        setAlt(true);
       });
-      video.addEventListener("canplay", function () {
-        if (card) card.classList.add("has-video");
+
+      media.addEventListener("mouseleave", function () {
+        setAlt(false);
       });
-      video.addEventListener("error", function () {
-        if (card) card.classList.remove("has-video");
+    } else {
+      media.addEventListener("click", function () {
+        setAlt(!showingAlt);
       });
     }
-
-    media.addEventListener("mouseenter", function () {
-      if (card && card.classList.contains("has-video") && video) {
-        video.play().catch(function () {});
-      } else if (poster && hoverSrc) {
-        poster.setAttribute("src", hoverSrc);
-      }
-    });
-
-    media.addEventListener("mouseleave", function () {
-      if (video) {
-        video.pause();
-        video.currentTime = 0;
-      }
-      if (poster && originalSrc) {
-        poster.setAttribute("src", originalSrc);
-      }
-    });
   });
 
   // Year

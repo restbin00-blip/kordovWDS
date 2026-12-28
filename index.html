@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f6fa">
+  <meta name="theme-color" content="#071120">
   <title>KORDOV WDS — сайты и оформление для локального бизнеса</title>
   <meta name="description" content="Сайты-визитки, лендинги, каталоги, онлайн-расчёт стоимости и оформление карточек в Яндекс.Картах и 2ГИС для локального бизнеса. Кирилл, KORDOV WDS.">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <header class="site-header" id="top">
@@ -256,14 +256,15 @@
 
         <div class="cases-grid" data-stagger>
           <article class="case-card case-featured">
-            <div class="case-media">
+            <div class="case-media" data-case-media>
               <img
                 class="case-poster"
-                src="assets/plastmaster-preview.svg?v=2"
-                alt="Превью демо-страницы Plastmaster"
+                src="assets/plastmaster-hero.png"
+                data-hover-src="assets/plastmaster-calc.png"
+                alt="Превью демо Plastmaster: главный экран с пластиковыми окнами"
                 loading="lazy"
-                width="1200"
-                height="750"
+                width="1920"
+                height="1080"
               >
               <video
                 class="case-video"
@@ -271,7 +272,7 @@
                 loop
                 playsinline
                 preload="metadata"
-                poster="assets/plastmaster-preview.svg?v=2"
+                poster="assets/plastmaster-hero.png"
                 aria-label="Видео-превью кейса Plastmaster"
                 data-case-video
               >
@@ -514,7 +515,7 @@
     </div>
   </div>
 
-  <script src="config.js?v=2"></script>
-  <script src="script.js?v=2"></script>
+  <script src="config.js?v=3"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
